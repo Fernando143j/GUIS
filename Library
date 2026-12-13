@@ -260,10 +260,10 @@ function ZNexusLib:CreateWindow(config)
     end
 
     local winTitle    = config.Title or "Z Nexus"
+    local openTitle   = config.OpenTitle or config.OpenText or config.PillText or "Open Hub"
     local winDiscord  = config.Discord or "https://discord.gg/znexs"
     local winFooter   = config.Footer or "By Z nexus"
     local winBadge    = config.Badge or "❄ Frost Premium"
-    local pillText    = config.PillText or ("❄ " .. winTitle)
     local toggleKey   = config.Keybind or Enum.KeyCode.RightControl
     local snowEnabled = (config.Snow ~= false)
 
@@ -708,7 +708,7 @@ function ZNexusLib:CreateWindow(config)
     PillOpenBtn.AutomaticSize = Enum.AutomaticSize.X
     PillOpenBtn.LayoutOrder = 3
     PillOpenBtn.BackgroundTransparency = 1
-    PillOpenBtn.Text = pillText
+    PillOpenBtn.Text = openTitle
     PillOpenBtn.TextColor3 = Color3.fromRGB(235, 246, 255)
     PillOpenBtn.TextSize = 12
     PillOpenBtn.TextXAlignment = Enum.TextXAlignment.Left
