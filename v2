@@ -318,8 +318,8 @@ function ZNexusLib:CreateWindow(config)
     ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
     ScreenGui.Parent = getGuiParent(LocalPlayer)
 
-    local HUB_WIDTH  = 530
-    local HUB_HEIGHT = 355
+    local HUB_WIDTH  = 499
+    local HUB_HEIGHT = 399
 
     local RootWrapper = Instance.new("Frame")
     RootWrapper.Name = "RootWrapper"
