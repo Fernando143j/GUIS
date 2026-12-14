@@ -16,6 +16,7 @@ local IMG_FILENAME = ASSET_FOLDER .. "/marco_navideno.png"
 local GITHUB_URL   = "https://raw.githubusercontent.com/Fernando143j/GUIS/main/marco_navideno_fondo_transparente.png"
 
 local tweenFast   = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local tweenToggle = TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local tweenOpen   = TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local tweenClose  = TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.In)
 
@@ -726,7 +727,7 @@ function ZNexusLib:CreateWindow(config)
 
     local Sidebar = Instance.new("ScrollingFrame")
     Sidebar.Name = "Sidebar"
-    Sidebar.Size = UDim2.new(0, 144, 1, -98)
+    Sidebar.Size = UDim2.new(0, 144, 1, -88)
     Sidebar.Position = UDim2.new(0, 6, 0, 72)
     Sidebar.BackgroundTransparency = 1
     Sidebar.BorderSizePixel = 0
@@ -750,7 +751,7 @@ function ZNexusLib:CreateWindow(config)
 
     local ContentContainer = Instance.new("Frame")
     ContentContainer.Name = "ContentContainer"
-    ContentContainer.Size = UDim2.new(1, -170, 1, -64)
+    ContentContainer.Size = UDim2.new(1, -170, 1, -54)
     ContentContainer.Position = UDim2.new(0, 164, 0, 38)
     ContentContainer.BackgroundTransparency = 1
     ContentContainer.ZIndex = 5
@@ -800,8 +801,8 @@ function ZNexusLib:CreateWindow(config)
     DropdownOverlay.Parent = ScreenGui
 
     local FooterLabel = Instance.new("TextLabel")
-    FooterLabel.Size = UDim2.new(0.5, -10, 0, 18)
-    FooterLabel.Position = UDim2.new(0, 8, 1, -20)
+    FooterLabel.Size = UDim2.new(0.5, -10, 0, 13)
+    FooterLabel.Position = UDim2.new(0, 8, 1, -14)
     FooterLabel.BackgroundTransparency = 1
     FooterLabel.Text = winFooter
     FooterLabel.TextColor3 = Color3.fromRGB(185, 210, 240)
@@ -812,8 +813,8 @@ function ZNexusLib:CreateWindow(config)
     FooterLabel.Parent = BackGlass
 
     local PremiumLabel = Instance.new("TextLabel")
-    PremiumLabel.Size = UDim2.new(0.5, -10, 0, 18)
-    PremiumLabel.Position = UDim2.new(0.5, 0, 1, -20)
+    PremiumLabel.Size = UDim2.new(0.5, -10, 0, 13)
+    PremiumLabel.Position = UDim2.new(0.5, 0, 1, -14)
     PremiumLabel.BackgroundTransparency = 1
     PremiumLabel.Text = winBadge
     PremiumLabel.TextColor3 = Color3.fromRGB(165, 225, 255)
@@ -951,7 +952,7 @@ function ZNexusLib:CreateWindow(config)
         track.Size = UDim2.fromOffset(36, 20)
         track.Position = UDim2.new(1, posXOffset or -40, 0.5, 0)
         track.AnchorPoint = Vector2.new(0, 0.5)
-        track.BackgroundColor3 = state and Color3.fromRGB(85, 165, 255) or Color3.fromRGB(36, 44, 62)
+        track.BackgroundColor3 = state and Color3.fromRGB(72, 151, 232) or Color3.fromRGB(34, 43, 60)
         track.BorderSizePixel = 0
         track.AutoButtonColor = false
         track.Text = ""
@@ -960,7 +961,7 @@ function ZNexusLib:CreateWindow(config)
         Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
 
         local ts = Instance.new("UIStroke")
-        ts.Color = state and Color3.fromRGB(150, 215, 255) or Color3.fromRGB(70, 88, 120)
+        ts.Color = state and Color3.fromRGB(125, 190, 250) or Color3.fromRGB(75, 91, 116)
         ts.Thickness = 1
         ts.Parent = track
 
@@ -968,23 +969,40 @@ function ZNexusLib:CreateWindow(config)
         knob.Size = UDim2.fromOffset(14, 14)
         knob.Position = state and UDim2.new(1, -17, 0.5, 0) or UDim2.new(0, 3, 0.5, 0)
         knob.AnchorPoint = Vector2.new(0, 0.5)
-        knob.BackgroundColor3 = state and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(210, 222, 240)
+        knob.BackgroundColor3 = state and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(195, 208, 228)
         knob.BorderSizePixel = 0
         knob.ZIndex = 8
         knob.Parent = track
         Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)
 
-        local function refresh()
-            track.BackgroundColor3 = state and Color3.fromRGB(72, 151, 232) or Color3.fromRGB(34, 43, 60)
-            ts.Color = state and Color3.fromRGB(125, 190, 250) or Color3.fromRGB(75, 91, 116)
-            knob.Position = state and UDim2.new(1, -17, 0.5, 0) or UDim2.new(0, 3, 0.5, 0)
-            knob.BackgroundColor3 = state and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(195, 208, 228)
+        local function refresh(animate)
+            local targetTrack = state and Color3.fromRGB(72, 151, 232) or Color3.fromRGB(34, 43, 60)
+            local targetStroke = state and Color3.fromRGB(125, 190, 250) or Color3.fromRGB(75, 91, 116)
+            local targetPos = state and UDim2.new(1, -17, 0.5, 0) or UDim2.new(0, 3, 0.5, 0)
+            local targetKnob = state and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(195, 208, 228)
+
+            if animate then
+                TweenService:Create(track, tweenFast, { BackgroundColor3 = targetTrack }):Play()
+                TweenService:Create(ts, tweenFast, { Color = targetStroke }):Play()
+                knob.Size = UDim2.fromOffset(18, 12)
+                TweenService:Create(knob, tweenToggle, {
+                    Position = targetPos,
+                    BackgroundColor3 = targetKnob,
+                    Size = UDim2.fromOffset(14, 14),
+                }):Play()
+            else
+                track.BackgroundColor3 = targetTrack
+                ts.Color = targetStroke
+                knob.Position = targetPos
+                knob.BackgroundColor3 = targetKnob
+                knob.Size = UDim2.fromOffset(14, 14)
+            end
         end
 
         track.MouseButton1Click:Connect(function()
             playClickSound()
             state = not state
-            refresh()
+            refresh(true)
             if callback then callback(state) end
         end)
 
@@ -995,7 +1013,7 @@ function ZNexusLib:CreateWindow(config)
         return {
             Set = function(_, newVal)
                 state = newVal and true or false
-                refresh()
+                refresh(true)
                 if callback then callback(state) end
             end,
             Get = function()
