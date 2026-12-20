@@ -12,8 +12,8 @@ local ZNexusLib = {}
 ZNexusLib.__index = ZNexusLib
 
 local ASSET_FOLDER = "Z_Nexus_UI"
-local IMG_FILENAME = ASSET_FOLDER .. "/marco_navideno.png"
-local GITHUB_URL   = "https://raw.githubusercontent.com/Zuraph-q/-Code-/main/fondo_interior_original_exterior_transparente.png"
+local IMG_FILENAME = ASSET_FOLDER .. "/marco_tactico_v2.png"
+local GITHUB_URL   = "https://raw.githubusercontent.com/Zuraph-q/-Code-/main/fondo_interior_original_exterior_transparente.png?v=2"
 
 local tweenFast   = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local tweenToggle = TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
