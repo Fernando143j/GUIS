@@ -12,7 +12,7 @@ local ZNexusLib = {}
 ZNexusLib.__index = ZNexusLib
 
 local ASSET_FOLDER = "Z_Nexus_UI"
-local IMG_FILENAME = ASSET_FOLDER .. "/marco_OLD.png"
+local IMG_FILENAME = ASSET_FOLDER .. "/marco_OLD2.png"
 local GITHUB_URL   = "https://raw.githubusercontent.com/Fernando143j/GUIS/main/download%20(1).jpg"
 
 local tweenFast   = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
